@@ -30,6 +30,10 @@ class App {
             penguinColor: document.getElementById('penguin-color'),
             resumeToast: document.getElementById('resume-toast'),
             resumeText: document.getElementById('resume-text'),
+            audioBtn: document.getElementById('btn-audio'),
+            audioOn: document.getElementById('icon-sound-on'),
+            audioOff: document.getElementById('icon-sound-off'),
+            bgMusic: document.getElementById('bg-music'),
         };
 
         this.mapController = null;
@@ -93,6 +97,15 @@ class App {
             this.timelineController.setSpeed(parseFloat(e.target.value));
             this.saveState();
         });
+
+        this.elements.audioBtn.addEventListener('click', () => this.toggleAudio());
+
+        // Start music on first interaction (browser policy)
+        const startMusic = () => {
+            this.elements.bgMusic.play().catch(e => console.log("Autoplay blocked, waiting for interaction"));
+            document.removeEventListener('click', startMusic);
+        };
+        document.addEventListener('click', startMusic);
 
         this.elements.closeSidebar.addEventListener('click', () => this.closeSidebar());
     }
@@ -165,6 +178,18 @@ class App {
         this.elements.penguinSidebar.classList.add('translate-x-[120%]', 'opacity-0');
         this.selectedPenguinId = null;
         this.mapController.setSelected(null);
+    }
+
+    toggleAudio() {
+        if (this.elements.bgMusic.paused) {
+            this.elements.bgMusic.play();
+            this.elements.audioOn.classList.remove('hidden');
+            this.elements.audioOff.classList.add('hidden');
+        } else {
+            this.elements.bgMusic.pause();
+            this.elements.audioOn.classList.add('hidden');
+            this.elements.audioOff.classList.remove('hidden');
+        }
     }
 
     saveState() {
