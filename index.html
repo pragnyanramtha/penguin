@@ -57,6 +57,30 @@
         <!-- Map -->
         <div id="map" class="absolute inset-0 z-0"></div>
 
+        <!-- Audio Control - Top Right -->
+        <div class="absolute top-4 right-4 z-20">
+            <button id="btn-audio"
+                class="glass-panel p-3 rounded-full hover:bg-ice-700/50 transition-all hover:scale-110 shadow-lg"
+                title="Toggle Background Music">
+                <svg id="icon-sound-on" class="w-6 h-6 text-ice-300" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                </svg>
+                <svg id="icon-sound-off" class="w-6 h-6 text-ice-500 hidden" fill="none" stroke="currentColor"
+                    stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Hidden Audio Element -->
+        <audio id="bg-music" loop>
+            <source src="/bg-music.mp3" type="audio/mpeg">
+        </audio>
+
         <!-- Timeline Controls - Minimal Floating Bar -->
         <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20">
             <div class="glass-panel rounded-full px-6 py-3 flex items-center gap-6">
